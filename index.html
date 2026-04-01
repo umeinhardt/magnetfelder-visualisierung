@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vom Verschwinden der Magnetfelder – Interaktive Visualisierung</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Vom Verschwinden der Magnetfelder</h1>
+      <p class="subtitle">Eine interaktive Reise durch die relativistische Erklärung der magnetischen Kraft</p>
+      <p class="author">Nach der Arbeit von Hans-Peter Meiser</p>
+    </div>
+  </header>
+
+  <!-- ===== INTRO ===== -->
+  <section class="section" id="sec-intro">
+    <div class="container">
+      <h2>Worum geht es?</h2>
+      <div class="explainer">
+        <p>
+          Wenn zwei parallele Drähte in die gleiche Richtung von Strom durchflossen werden,
+          ziehen sie sich an. Die klassische Erklärung nutzt <em>Magnetfelder</em>: Jeder Strom
+          erzeugt ein Magnetfeld, und der andere Strom spürt eine Kraft in diesem Feld.
+        </p>
+        <p>
+          Aber es gibt eine tiefere Erklärung – eine, die <em>ganz ohne Magnetfelder</em> auskommt.
+          Sie nutzt nur zwei Zutaten: das <strong>Coulomb-Gesetz</strong> (elektrische Anziehung/Abstoßung)
+          und die <strong>Spezielle Relativitätstheorie</strong> (Längenkontraktion).
+        </p>
+        <p>
+          Diese Visualisierung führt Sie Schritt für Schritt durch die Herleitung.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 1: DAS EXPERIMENT ===== -->
+  <section class="section section-dark" id="sec-experiment">
+    <div class="container">
+      <div class="step-badge">Schritt 1</div>
+      <h2>Das Experiment: Zwei parallele Leiter</h2>
+      <div class="explainer">
+        <p>
+          1820 entdeckte Ampère: Zwei parallele Drähte, die gleichsinnig von Strom durchflossen werden,
+          ziehen sich an. Die Kraft lässt sich mit der <strong>Ampère-Formel</strong> berechnen:
+        </p>
+        <div class="formula-box">
+          F = (l · μ₀ · I₁ · I₂) / (2π · d)
+        </div>
+        <p>
+          Dabei ist μ₀ die magnetische Feldkonstante, I₁ und I₂ die Ströme, d der Abstand
+          und l die Länge der Drähte. Für l = 1 m, I = 1 A, d = 1 m ergibt sich:
+          <strong>F = 2 × 10⁻⁷ N</strong>.
+        </p>
+      </div>
+
+      <div class="viz-container">
+        <canvas id="cvWires" height="340"></canvas>
+        <div class="viz-caption">
+          <span class="dot dot-blue"></span> Blaue Punkte = Elektronen (bewegen sich nach unten)
+          &nbsp;|&nbsp;
+          <span class="dot dot-gray"></span> Graue Linie = Draht (positive Atomrümpfe)
+          &nbsp;|&nbsp;
+          <span class="dot dot-green"></span> Grüne Pfeile = Anziehende Kraft
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="slCurrent">Strom I₁ = I₂</label>
+          <input type="range" id="slCurrent" min="0.1" max="10" step="0.1" value="1">
+          <span class="value" id="valCurrent">1.0 A</span>
+        </div>
+        <div class="control-group">
+          <label for="slDistance">Abstand d</label>
+          <input type="range" id="slDistance" min="0.1" max="3" step="0.1" value="1">
+          <span class="value" id="valDistance">1.0 m</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-row">
+          <span class="result-label">Ampère-Kraft (klassisch, mit Magnetfeld):</span>
+          <span class="result-value" id="resAmpere">2.00 × 10⁻⁷ N</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Relativistische Kraft (ohne Magnetfeld):</span>
+          <span class="result-value" id="resRelativ">2.00 × 10⁻⁷ N</span>
+        </div>
+        <div class="result-match" id="resMatch">
+          ✓ Beide Ergebnisse stimmen überein!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 2: DIE IDEE ===== -->
+  <section class="section" id="sec-idea">
+    <div class="container">
+      <div class="step-badge">Schritt 2</div>
+      <h2>Die Idee: Relativistische Längenkontraktion</h2>
+      <div class="explainer">
+        <p>
+          Stellen Sie sich vor, Sie reiten auf einem Elektron im Draht mit. Sie bewegen sich
+          mit der <strong>Driftgeschwindigkeit v<sub>D</sub></strong> durch den Draht.
+        </p>
+        <p>
+          Aus Ihrer Sicht als Elektron passiert etwas Erstaunliches: Die positiven Atomrümpfe
+          des Drahtes bewegen sich an Ihnen vorbei – und nach der Speziellen Relativitätstheorie
+          werden bewegte Objekte in Bewegungsrichtung <strong>verkürzt</strong> (Längenkontraktion).
+        </p>
+        <p>
+          Das bedeutet: Die positiven Ladungen werden <em>dichter gepackt</em>. Gleichzeitig
+          sind die anderen freien Elektronen relativ zu Ihnen in Ruhe – ihre Dichte bleibt gleich.
+        </p>
+        <p class="key-insight">
+          → Ergebnis: Im Bezugssystem der Elektronen erscheint der Draht <strong>netto positiv geladen</strong>.
+          Ein positiv geladener Draht zieht Elektronen an – das ist die „magnetische" Kraft!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 3: DRIFTGESCHWINDIGKEIT ===== -->
+  <section class="section section-dark" id="sec-drift">
+    <div class="container">
+      <div class="step-badge">Schritt 3</div>
+      <h2>Wie schnell bewegen sich die Elektronen?</h2>
+      <div class="explainer">
+        <p>
+          Der Leiter besteht aus Kupfer. Jedes Kupferatom stellt ein freies Elektron bereit
+          (Elektronenkonfiguration [Ar]3d¹⁰4s¹). Die Dichte der freien Elektronen beträgt:
+        </p>
+        <div class="formula-box">
+          ρ<sub>e⁻</sub> = ρ<sub>Cu</sub> / m<sub>Cu</sub> = 8,49 × 10¹⁹ pro mm³
+        </div>
+        <p>
+          Das sind fast 10²⁰ Elektronen in einem einzigen Kubikmillimeter! Bei einem Strom von 1 A
+          und einem Querschnitt von 1 mm² ergibt sich die Driftgeschwindigkeit:
+        </p>
+        <div class="formula-box">
+          v<sub>D</sub> = I / (ρ<sub>e⁻</sub> · a) = 7,35 × 10⁻⁵ m/s ≈ 0,07 mm/s
+        </div>
+        <p>
+          Die Elektronen bewegen sich also <em>extrem langsam</em> – weniger als ein Zehntel
+          Millimeter pro Sekunde. Verglichen mit der Lichtgeschwindigkeit (3 × 10⁸ m/s) ist
+          das praktisch Stillstand.
+        </p>
+      </div>
+
+      <div class="speed-comparison">
+        <h3>Geschwindigkeitsvergleich</h3>
+        <canvas id="cvSpeedBar" height="180"></canvas>
+        <div class="viz-caption">
+          Die Driftgeschwindigkeit ist so winzig im Vergleich zur Lichtgeschwindigkeit,
+          dass sie in dieser Darstellung unsichtbar wäre – daher die logarithmische Skala.
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="slArea">Querschnitt a</label>
+          <input type="range" id="slArea" min="0.1" max="5" step="0.1" value="1">
+          <span class="value" id="valArea">1.0 mm²</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-row">
+          <span class="result-label">Driftgeschwindigkeit v<sub>D</sub>:</span>
+          <span class="result-value" id="resDrift">7.35 × 10⁻⁵ m/s</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Verhältnis v<sub>D</sub> / c:</span>
+          <span class="result-value" id="resVRatio">2.45 × 10⁻¹³</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 4: LÄNGENKONTRAKTION ===== -->
+  <section class="section" id="sec-contraction">
+    <div class="container">
+      <div class="step-badge">Schritt 4</div>
+      <h2>Die Längenkontraktion – winzig, aber wirksam</h2>
+      <div class="explainer">
+        <p>
+          Die Lorentz-Kontraktion berechnet sich zu:
+        </p>
+        <div class="formula-box">
+          l = l₀ · √(1 − v²/c²) ≈ l₀ · (1 − v²/(2c²))
+        </div>
+        <p>
+          Der Kontraktionsfaktor v²/(2c²) beträgt nur <strong>3,0 × 10⁻²⁶</strong>.
+          Das ist eine Verkürzung um 0,000000000000000000000003 Prozent.
+          Klingt nach nichts? Schauen wir genauer hin...
+        </p>
+      </div>
+
+      <div class="viz-container">
+        <canvas id="cvContraction" height="380"></canvas>
+        <div class="viz-caption">
+          Links: Im Laborsystem sind positive und negative Ladungen gleich dicht verteilt (neutral).<br>
+          Rechts: Im Elektronensystem sind die Protonen dichter gepackt (Kontraktion stark übertrieben dargestellt).
+          Es entsteht ein <strong>Netto-Überschuss an positiver Ladung</strong>.
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-row">
+          <span class="result-label">Kontraktionsfaktor v²/(2c²):</span>
+          <span class="result-value" id="resGamma">3.00 × 10⁻²⁶</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Zusätzliche positive Ladungen Δn pro mm³:</span>
+          <span class="result-value" id="resDeltaN">2.55 × 10⁻⁶ e</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Das sind pro mm³ nur:</span>
+          <span class="result-value" id="resDeltaPct">2,5 Millionstel</span>
+        </div>
+      </div>
+
+      <div class="explainer" style="margin-top:1.5rem;">
+        <p class="key-insight">
+          → In jedem mm³ Kupfer gibt es 8,49 × 10¹⁹ Elektronen. Davon sind nur 2,5 Millionstel
+          „überzählige" positive Ladungen. Aber 2,5 Millionstel von 10²⁰ sind immer noch
+          <strong>Milliarden von Milliarden</strong> Elementarladungen pro Meter Draht!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 5: KRAFT-BERECHNUNG ===== -->
+  <section class="section section-dark" id="sec-force">
+    <div class="container">
+      <div class="step-badge">Schritt 5</div>
+      <h2>Die Kraft: Coulomb statt Magnetfeld</h2>
+      <div class="explainer">
+        <p>
+          Jetzt berechnen wir die Kraft zwischen den Drähten mit dem <strong>Coulomb-Gesetz</strong>.
+          Wir teilen jeden Draht in kleine Zylinderstückchen (je 1 mm lang) und berechnen die
+          Kraft zwischen gegenüberliegenden Stückchen:
+        </p>
+        <div class="formula-box">
+          F = (1 / 4πε₀) · Q₁ · Q₂ / r²
+        </div>
+        <p>
+          Dabei ist Q₁ die Ladung der Elektronen im Stückchen von Draht 1, und Q₂ die
+          „überschüssige" positive Ladung im Stückchen von Draht 2 (durch die Kontraktion).
+        </p>
+        <p>
+          Aber die Stückchen sind nicht nur direkt gegenüber – sie sind über den ganzen Draht
+          verteilt. Wir müssen also über alle Positionen z entlang des Drahtes integrieren.
+          Nur die x-Komponente (quer zu den Drähten) zieht die Drähte zusammen:
+        </p>
+        <div class="formula-box">
+          F<sub>x</sub>(z) = (Q₁ · Q₂) / (4πε₀) · 1 / (d² + z²)<sup>3/2</sup>
+        </div>
+      </div>
+
+      <div class="viz-container">
+        <canvas id="cvForce" height="320"></canvas>
+        <div class="viz-caption">
+          Der Graph zeigt, wie die x-Komponente der Kraft F<sub>x</sub>(z) mit dem Abstand z
+          entlang des Drahtes abnimmt. Die Fläche unter der Kurve ist die Gesamtkraft.
+          Bei größerem Drahtabstand d fällt die Kraft schneller ab.
+        </div>
+      </div>
+
+      <div class="explainer" style="margin-top:1.5rem;">
+        <p>
+          Das Integral ergibt:
+        </p>
+        <div class="formula-box">
+          ∫₀<sup>∞</sup> dz / (d² + z²)<sup>3/2</sup> = 1/d²
+        </div>
+        <p>
+          Mit den Faktoren für beide Drahtseiten (×2), wechselseitige Wirkung (×2) und
+          1000 Stückchen pro Meter ergibt sich:
+        </p>
+        <div class="formula-box result-formula">
+          F = 5,0 × 10⁻¹¹ N × 1000 × 4 = <strong>2,0 × 10⁻⁷ N</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 6: ERGEBNIS ===== -->
+  <section class="section section-highlight" id="sec-result">
+    <div class="container">
+      <div class="step-badge">Ergebnis</div>
+      <h2>Exakte Übereinstimmung!</h2>
+      <div class="big-comparison">
+        <div class="compare-col">
+          <div class="compare-label">Klassisch (Ampère, mit Magnetfeld)</div>
+          <div class="compare-value" id="resFinalAmpere">2,0 × 10⁻⁷ N</div>
+        </div>
+        <div class="compare-equals">=</div>
+        <div class="compare-col">
+          <div class="compare-label">Relativistisch (Coulomb, ohne Magnetfeld)</div>
+          <div class="compare-value" id="resFinalRelativ">2,0 × 10⁻⁷ N</div>
+        </div>
+      </div>
+      <div class="explainer" style="margin-top:2rem;">
+        <p>
+          Die Kraft zwischen zwei stromdurchflossenen Leitern lässt sich <strong>vollständig</strong>
+          aus dem Coulomb-Gesetz und der Speziellen Relativitätstheorie herleiten –
+          ganz ohne Magnetfelder.
+        </p>
+        <p class="key-insight">
+          → Das Magnetfeld verschwindet nicht – aber es ist keine eigenständige Größe.
+          Es ist ein <strong>relativistischer Aspekt des elektrischen Feldes</strong>.
+          Was ein Beobachter als Magnetfeld misst, ist für einen anderen Beobachter
+          (teilweise) ein elektrisches Feld.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHRITT 7: BEMERKENSWERTES ===== -->
+  <section class="section" id="sec-remarks">
+    <div class="container">
+      <div class="step-badge">Bonus</div>
+      <h2>Bemerkenswerte Einsichten</h2>
+
+      <div class="remark-grid">
+        <div class="remark-card">
+          <h3>🐌 Relativistik bei Schneckentempo</h3>
+          <p>
+            Die Driftgeschwindigkeit beträgt nur 0,07 mm/s – langsamer als eine Schnecke.
+            Und trotzdem ist der relativistische Effekt messbar! Der Grund: Die unvorstellbar
+            große Zahl von ~10²⁰ Ladungsträgern pro mm³ verstärkt den winzigen Effekt
+            zu einer messbaren Kraft.
+          </p>
+        </div>
+        <div class="remark-card">
+          <h3>🔧 Materialunabhängigkeit</h3>
+          <p>
+            Auf den ersten Blick scheint die Herleitung vom Material abzuhängen (Kupfer vs. Aluminium
+            haben verschiedene Elektronendichten). Aber: Weniger Elektronen → höhere Driftgeschwindigkeit
+            → stärkere Kontraktion. Beide Effekte kompensieren sich exakt. Die Kraft hängt nur
+            von Strom, Geometrie und Lichtgeschwindigkeit ab.
+          </p>
+        </div>
+        <div class="remark-card">
+          <h3>🧲 Was ist mit Permanentmagneten?</h3>
+          <p>
+            Permanentmagnete beruhen auf dem Spin der Elektronen – einem quantenmechanischen
+            Phänomen. Aber auch der Spin folgt aus der Dirac-Gleichung, der
+            <em>relativistischen</em> Wellengleichung. Auch hier gilt: Magnetismus ist ein
+            relativistischer Effekt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MATERIALVERGLEICH ===== -->
+  <section class="section section-dark" id="sec-material">
+    <div class="container">
+      <div class="step-badge">Interaktiv</div>
+      <h2>Materialvergleich: Warum das Material egal ist</h2>
+      <div class="explainer">
+        <p>
+          Wählen Sie verschiedene Leitermaterialien und beobachten Sie: Obwohl sich
+          Elektronendichte und Driftgeschwindigkeit ändern, bleibt die resultierende Kraft
+          <strong>immer gleich</strong>.
+        </p>
+      </div>
+      <div class="viz-container">
+        <canvas id="cvMaterial" height="300"></canvas>
+      </div>
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="selMaterial">Material</label>
+          <select id="selMaterial">
+            <option value="cu" selected>Kupfer (Cu)</option>
+            <option value="al">Aluminium (Al)</option>
+            <option value="ag">Silber (Ag)</option>
+            <option value="fe">Eisen (Fe)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-card" id="materialResults"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Basierend auf: Hans-Peter Meiser, „Vom Verschwinden der Magnetfelder"</p>
+      <p>Referenz: E. M. Purcell, D. J. Morin, <em>Electricity and Magnetism</em>, 3. Auflage, Kap. 5.9</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
