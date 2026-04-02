@@ -159,6 +159,74 @@ canvas {
 .speed-comparison { margin: 1.5rem 0; }
 .speed-comparison h3 { font-size: 1rem; color: #cbd5e1; margin-bottom: 0.8rem; }
 
+/* ===== DEEP-DIVE (aufklappbar) ===== */
+.deep-dive {
+  margin-top: 1.2rem;
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  background: #0d1520;
+  overflow: hidden;
+}
+.deep-dive summary {
+  cursor: pointer;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.9rem;
+  color: #93c5fd;
+  background: #111d2e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+  list-style: none;
+  transition: background 0.2s;
+}
+.deep-dive summary:hover { background: #162438; }
+.deep-dive summary::-webkit-details-marker { display: none; }
+.deep-dive summary::before {
+  content: '▶';
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.deep-dive[open] summary::before { transform: rotate(90deg); }
+.deep-dive summary .dive-icon { font-size: 1rem; }
+.deep-dive summary .dive-label { font-weight: 600; }
+.deep-dive summary .dive-hint {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 400;
+}
+.deep-dive .dive-content {
+  padding: 1.2rem;
+  border-top: 1px solid #1e3a5f;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #c4cad4;
+}
+.deep-dive .dive-content p { margin-bottom: 0.8rem; max-width: 75ch; }
+.deep-dive .dive-content em { color: #fbbf24; }
+.deep-dive .dive-content strong { color: #e2e8f0; }
+.deep-dive .dive-content .formula-box {
+  font-size: 1rem;
+  background: #111d2e;
+  border-color: #1e3a5f;
+}
+.deep-dive .dive-content .dive-note {
+  background: #1a1a2e;
+  border-left: 3px solid #a78bfa;
+  padding: 0.6rem 1rem;
+  border-radius: 0 6px 6px 0;
+  color: #c4b5fd;
+  font-size: 0.85rem;
+  margin: 0.8rem 0;
+}
+.deep-dive .dive-content ul, .deep-dive .dive-content ol {
+  margin: 0.5rem 0 0.8rem 1.5rem;
+  font-size: 0.88rem;
+}
+.deep-dive .dive-content li { margin-bottom: 0.3rem; }
+
 /* ===== FOOTER ===== */
 footer {
   text-align: center; padding: 2rem 1rem;

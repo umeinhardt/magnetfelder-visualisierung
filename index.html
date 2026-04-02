@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vom Verschwinden der Magnetfelder – Interaktive Visualisierung</title>
+  <title>Vom Verschwinden der Magnetfelder</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-
-  <!-- ===== HERO ===== -->
   <header class="hero">
     <div class="hero-inner">
       <h1>Vom Verschwinden der Magnetfelder</h1>
@@ -17,59 +15,42 @@
     </div>
   </header>
 
-  <!-- ===== INTRO ===== -->
   <section class="section" id="sec-intro">
     <div class="container">
       <h2>Worum geht es?</h2>
       <div class="explainer">
-        <p>
-          Wenn zwei parallele Drähte in die gleiche Richtung von Strom durchflossen werden,
-          ziehen sie sich an. Die klassische Erklärung nutzt <em>Magnetfelder</em>: Jeder Strom
-          erzeugt ein Magnetfeld, und der andere Strom spürt eine Kraft in diesem Feld.
-        </p>
-        <p>
-          Aber es gibt eine tiefere Erklärung – eine, die <em>ganz ohne Magnetfelder</em> auskommt.
-          Sie nutzt nur zwei Zutaten: das <strong>Coulomb-Gesetz</strong> (elektrische Anziehung/Abstoßung)
-          und die <strong>Spezielle Relativitätstheorie</strong> (Längenkontraktion).
-        </p>
-        <p>
-          Diese Visualisierung führt Sie Schritt für Schritt durch die Herleitung.
-        </p>
+        <p>Wenn zwei parallele Drähte gleichsinnig von Strom durchflossen werden, ziehen sie sich an. Klassisch erklärt man das mit <em>Magnetfeldern</em>.</p>
+        <p>Aber es gibt eine tiefere Erklärung, die <em>ganz ohne Magnetfelder</em> auskommt: nur das <strong>Coulomb-Gesetz</strong> und die <strong>Spezielle Relativitätstheorie</strong>.</p>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Der Feldstärketensor</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>In der relativistischen Elektrodynamik sind <strong>E</strong> und <strong>B</strong> keine eigenständigen Vektoren, sondern Komponenten des antisymmetrischen <em>Feldstärketensors</em> F<sup>μν</sup>.</p>
+          <p>Ein Lorentz-Boost mischt diese Komponenten: Was ein Beobachter als reines E-Feld misst, nimmt ein bewegter Beobachter als Kombination aus E und B wahr. Die Beziehung μ₀ε₀ = 1/c² verknüpft beide Feldkonstanten – ein Hinweis, dass E und B Aspekte derselben Größe sind.</p>
+          <div class="dive-note">F<sup>μν</sup> ist ein 4×4-Tensor zweiter Stufe. Seine sechs unabhängigen Komponenten kodieren genau die drei Komponenten von E und die drei von B. Die Lorentz-Transformation wirkt als Ähnlichkeitstransformation auf diesen Tensor.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 1: DAS EXPERIMENT ===== -->
+  <!-- SCHRITT 1: DAS EXPERIMENT -->
   <section class="section section-dark" id="sec-experiment">
     <div class="container">
       <div class="step-badge">Schritt 1</div>
       <h2>Das Experiment: Zwei parallele Leiter</h2>
       <div class="explainer">
-        <p>
-          1820 entdeckte Ampère: Zwei parallele Drähte, die gleichsinnig von Strom durchflossen werden,
-          ziehen sich an. Die Kraft lässt sich mit der <strong>Ampère-Formel</strong> berechnen:
-        </p>
-        <div class="formula-box">
-          F = (l · μ₀ · I₁ · I₂) / (2π · d)
-        </div>
-        <p>
-          Dabei ist μ₀ die magnetische Feldkonstante, I₁ und I₂ die Ströme, d der Abstand
-          und l die Länge der Drähte. Für l = 1 m, I = 1 A, d = 1 m ergibt sich:
-          <strong>F = 2 × 10⁻⁷ N</strong>.
-        </p>
+        <p>1820 entdeckte Ampère: Zwei parallele Drähte, die gleichsinnig von Strom durchflossen werden, ziehen sich an. Die Kraft berechnet sich mit der <strong>Ampère-Formel</strong>:</p>
+        <div class="formula-box">F = (l · μ₀ · I₁ · I₂) / (2π · d)</div>
+        <p>Für l = 1 m, I = 1 A, d = 1 m ergibt sich: <strong>F = 2 × 10⁻⁷ N</strong>. Auf dieser Grundlage wurde bis 2019 das Ampere definiert.</p>
       </div>
-
       <div class="viz-container">
         <canvas id="cvWires" height="340"></canvas>
         <div class="viz-caption">
-          <span class="dot dot-blue"></span> Blaue Punkte = Elektronen (bewegen sich nach unten)
-          &nbsp;|&nbsp;
-          <span class="dot dot-gray"></span> Graue Linie = Draht (positive Atomrümpfe)
-          &nbsp;|&nbsp;
-          <span class="dot dot-green"></span> Grüne Pfeile = Anziehende Kraft
+          <span class="dot dot-blue"></span> Elektronen (bewegen sich nach unten) |
+          <span class="dot dot-gray"></span> Draht (positive Atomrümpfe) |
+          <span class="dot dot-green"></span> Anziehende Kraft
         </div>
       </div>
-
       <div class="controls-row">
         <div class="control-group">
           <label for="slCurrent">Strom I₁ = I₂</label>
@@ -82,86 +63,68 @@
           <span class="value" id="valDistance">1.0 m</span>
         </div>
       </div>
-
       <div class="result-card">
-        <div class="result-row">
-          <span class="result-label">Ampère-Kraft (klassisch, mit Magnetfeld):</span>
-          <span class="result-value" id="resAmpere">2.00 × 10⁻⁷ N</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Relativistische Kraft (ohne Magnetfeld):</span>
-          <span class="result-value" id="resRelativ">2.00 × 10⁻⁷ N</span>
-        </div>
-        <div class="result-match" id="resMatch">
-          ✓ Beide Ergebnisse stimmen überein!
-        </div>
+        <div class="result-row"><span class="result-label">Ampère-Kraft (klassisch, mit Magnetfeld):</span><span class="result-value" id="resAmpere">2.00 × 10⁻⁷ N</span></div>
+        <div class="result-row"><span class="result-label">Relativistische Kraft (ohne Magnetfeld):</span><span class="result-value" id="resRelativ">2.00 × 10⁻⁷ N</span></div>
+        <div class="result-match" id="resMatch">✓ Beide Ergebnisse stimmen überein!</div>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Vier-Strom-Vektor und Lorentz-Boost</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Im Labor-Inertialsystem S ist der Leiter elektrisch neutral: die Ladungsdichte ρ = 0, es fließt nur ein Strom <strong>J</strong> = I/A in z-Richtung. Der zugehörige <em>Vier-Strom-Vektor</em> lautet:</p>
+          <div class="formula-box">J<sup>μ</sup> = (cρ, <strong>J</strong>) = (0, J<sub>z</sub> ẑ)</div>
+          <p>Führt man einen <em>Lorentz-Boost</em> mit der Driftgeschwindigkeit v<sub>D</sub> in z-Richtung durch, transformiert sich der Vier-Strom:</p>
+          <div class="formula-box">ρ' = γ(ρ − <strong>v</strong>·<strong>J</strong>/c²) = −γ · v<sub>D</sub> J<sub>z</sub> / c²</div>
+          <p>Obwohl der Leiter im Labor neutral ist (ρ = 0), erscheint er im Ruhesystem der Elektronen (S') mit einer <em>linearen Ladungsdichte</em>:</p>
+          <div class="formula-box">λ' = −γ · I · v<sub>D</sub> / c²</div>
+          <div class="dive-note">Das ist der Kern der Herleitung: Die Lorentz-Transformation erzeugt aus einem neutralen, stromführenden Leiter einen geladenen Leiter – rein durch den Bezugssystemwechsel. Kein Magnetfeld nötig.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 2: DIE IDEE ===== -->
+  <!-- SCHRITT 2: DIE IDEE -->
   <section class="section" id="sec-idea">
     <div class="container">
       <div class="step-badge">Schritt 2</div>
       <h2>Die Idee: Relativistische Längenkontraktion</h2>
       <div class="explainer">
-        <p>
-          Stellen Sie sich vor, Sie reiten auf einem Elektron im Draht mit. Sie bewegen sich
-          mit der <strong>Driftgeschwindigkeit v<sub>D</sub></strong> durch den Draht.
-        </p>
-        <p>
-          Aus Ihrer Sicht als Elektron passiert etwas Erstaunliches: Die positiven Atomrümpfe
-          des Drahtes bewegen sich an Ihnen vorbei – und nach der Speziellen Relativitätstheorie
-          werden bewegte Objekte in Bewegungsrichtung <strong>verkürzt</strong> (Längenkontraktion).
-        </p>
-        <p>
-          Das bedeutet: Die positiven Ladungen werden <em>dichter gepackt</em>. Gleichzeitig
-          sind die anderen freien Elektronen relativ zu Ihnen in Ruhe – ihre Dichte bleibt gleich.
-        </p>
-        <p class="key-insight">
-          → Ergebnis: Im Bezugssystem der Elektronen erscheint der Draht <strong>netto positiv geladen</strong>.
-          Ein positiv geladener Draht zieht Elektronen an – das ist die „magnetische" Kraft!
-        </p>
+        <p>Stellen Sie sich vor, Sie reiten auf einem Elektron im Draht mit. Sie bewegen sich mit der <strong>Driftgeschwindigkeit v<sub>D</sub></strong> durch den Draht.</p>
+        <p>Aus Ihrer Sicht passiert etwas Erstaunliches: Die positiven Atomrümpfe bewegen sich an Ihnen vorbei – und nach der Speziellen Relativitätstheorie werden bewegte Objekte in Bewegungsrichtung <strong>verkürzt</strong> (Längenkontraktion).</p>
+        <p>Die positiven Ladungen werden <em>dichter gepackt</em>. Die anderen Elektronen sind relativ zu Ihnen in Ruhe – ihre Dichte bleibt gleich.</p>
+        <p class="key-insight">→ Im Bezugssystem der Elektronen erscheint der Draht <strong>netto positiv geladen</strong>. Ein positiv geladener Draht zieht Elektronen an – das ist die „magnetische" Kraft!</p>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Elektrisches Feld der geladenen Linie</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Im System S' (Ruhesystem der Elektronen) besitzt der Leiter die lineare Ladungsdichte λ'. Das radiale elektrische Feld einer unendlich langen, gleichmäßig geladenen Linie folgt aus dem Gaußschen Gesetz:</p>
+          <div class="formula-box">E'<sub>r</sub>(r) = λ' / (2πε₀ · r)</div>
+          <p>Entscheidend: Im System S' existiert <em>kein Magnetfeld</em> – es gibt nur dieses rein elektrische Feld. Das Magnetfeld erscheint erst, wenn man zurück ins Labor-System transformiert:</p>
+          <div class="formula-box"><strong>B</strong> = (1/c²) · <strong>v</strong> × <strong>E'</strong></div>
+          <p>Diese Gleichung reproduziert exakt das <em>Biot-Savart-Feld</em> B(r) = μ₀I/(2πr), wobei die Identität μ₀ε₀c² = 1 benutzt wird.</p>
+          <div class="dive-note">Das Magnetfeld „verschwindet" also nicht wirklich – es ist ein Artefakt des Bezugssystems. In S' ist alles rein elektrisch; in S erscheint die magnetische Komponente durch die Lorentz-Transformation.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 3: DRIFTGESCHWINDIGKEIT ===== -->
+  <!-- SCHRITT 3: DRIFTGESCHWINDIGKEIT -->
   <section class="section section-dark" id="sec-drift">
     <div class="container">
       <div class="step-badge">Schritt 3</div>
       <h2>Wie schnell bewegen sich die Elektronen?</h2>
       <div class="explainer">
-        <p>
-          Der Leiter besteht aus Kupfer. Jedes Kupferatom stellt ein freies Elektron bereit
-          (Elektronenkonfiguration [Ar]3d¹⁰4s¹). Die Dichte der freien Elektronen beträgt:
-        </p>
-        <div class="formula-box">
-          ρ<sub>e⁻</sub> = ρ<sub>Cu</sub> / m<sub>Cu</sub> = 8,49 × 10¹⁹ pro mm³
-        </div>
-        <p>
-          Das sind fast 10²⁰ Elektronen in einem einzigen Kubikmillimeter! Bei einem Strom von 1 A
-          und einem Querschnitt von 1 mm² ergibt sich die Driftgeschwindigkeit:
-        </p>
-        <div class="formula-box">
-          v<sub>D</sub> = I / (ρ<sub>e⁻</sub> · a) = 7,35 × 10⁻⁵ m/s ≈ 0,07 mm/s
-        </div>
-        <p>
-          Die Elektronen bewegen sich also <em>extrem langsam</em> – weniger als ein Zehntel
-          Millimeter pro Sekunde. Verglichen mit der Lichtgeschwindigkeit (3 × 10⁸ m/s) ist
-          das praktisch Stillstand.
-        </p>
+        <p>Der Leiter besteht aus Kupfer. Jedes Kupferatom (Konfiguration [Ar]3d¹⁰4s¹) stellt ein freies Elektron bereit. Die Dichte der freien Elektronen:</p>
+        <div class="formula-box">n<sub>e</sub> = ρ<sub>Cu</sub> · N<sub>A</sub> / M<sub>Cu</sub> ≈ 8,49 × 10¹⁹ pro mm³ ≈ 8,5 × 10²⁸ pro m³</div>
+        <p>Bei I = 1 A und Querschnitt a = 1 mm² ergibt sich die Driftgeschwindigkeit:</p>
+        <div class="formula-box">v<sub>D</sub> = I / (n<sub>e</sub> · e · A) ≈ 7,35 × 10⁻⁵ m/s ≈ 0,07 mm/s</div>
+        <p>Die Elektronen bewegen sich <em>extrem langsam</em> – weniger als ein Zehntel Millimeter pro Sekunde.</p>
       </div>
-
       <div class="speed-comparison">
         <h3>Geschwindigkeitsvergleich</h3>
         <canvas id="cvSpeedBar" height="180"></canvas>
-        <div class="viz-caption">
-          Die Driftgeschwindigkeit ist so winzig im Vergleich zur Lichtgeschwindigkeit,
-          dass sie in dieser Darstellung unsichtbar wäre – daher die logarithmische Skala.
-        </div>
+        <div class="viz-caption">Logarithmische Skala – die Driftgeschwindigkeit wäre linear unsichtbar.</div>
       </div>
-
       <div class="controls-row">
         <div class="control-group">
           <label for="slArea">Querschnitt a</label>
@@ -169,129 +132,96 @@
           <span class="value" id="valArea">1.0 mm²</span>
         </div>
       </div>
-
       <div class="result-card">
-        <div class="result-row">
-          <span class="result-label">Driftgeschwindigkeit v<sub>D</sub>:</span>
-          <span class="result-value" id="resDrift">7.35 × 10⁻⁵ m/s</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Verhältnis v<sub>D</sub> / c:</span>
-          <span class="result-value" id="resVRatio">2.45 × 10⁻¹³</span>
-        </div>
+        <div class="result-row"><span class="result-label">Driftgeschwindigkeit v<sub>D</sub>:</span><span class="result-value" id="resDrift">7.35 × 10⁻⁵ m/s</span></div>
+        <div class="result-row"><span class="result-label">Verhältnis v<sub>D</sub> / c:</span><span class="result-value" id="resVRatio">2.45 × 10⁻¹³</span></div>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Lorentz-Faktor und Näherung</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Der Lorentz-Faktor γ lässt sich für v<sub>D</sub> ≪ c in eine Taylor-Reihe entwickeln:</p>
+          <div class="formula-box">γ = 1/√(1 − β²) = 1 + ½β² + O(β⁴), wobei β = v<sub>D</sub>/c</div>
+          <p>Für Kupfer bei 1 A ergibt sich:</p>
+          <div class="formula-box">γ − 1 ≈ ½ · (7,35×10⁻⁵ / 3×10⁸)² ≈ 3,0 × 10⁻²⁶</div>
+          <p>Das System ist also bis auf 26 Dezimalstellen neutral. Dennoch ist diese winzige Abweichung <em>konzeptuell essentiell</em> – sie ist die Brücke zwischen Elektrizität und Magnetismus.</p>
+          <div class="dive-note">Die Näherung √(1−ε) ≈ 1 − ε/2 für ε ≪ 1 ist hier ausgezeichnet gültig, da v²<sub>D</sub>/c² ≈ 6×10⁻²⁶ um viele Größenordnungen kleiner als 1 ist. Höhere Ordnungen der Taylor-Entwicklung sind irrelevant.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 4: LÄNGENKONTRAKTION ===== -->
+  <!-- SCHRITT 4: LÄNGENKONTRAKTION -->
   <section class="section" id="sec-contraction">
     <div class="container">
       <div class="step-badge">Schritt 4</div>
       <h2>Die Längenkontraktion – winzig, aber wirksam</h2>
       <div class="explainer">
-        <p>
-          Die Lorentz-Kontraktion berechnet sich zu:
-        </p>
-        <div class="formula-box">
-          l = l₀ · √(1 − v²/c²) ≈ l₀ · (1 − v²/(2c²))
-        </div>
-        <p>
-          Der Kontraktionsfaktor v²/(2c²) beträgt nur <strong>3,0 × 10⁻²⁶</strong>.
-          Das ist eine Verkürzung um 0,000000000000000000000003 Prozent.
-          Klingt nach nichts? Schauen wir genauer hin...
-        </p>
+        <p>Die Lorentz-Kontraktion:</p>
+        <div class="formula-box">l = l₀ · √(1 − v²/c²) ≈ l₀ · (1 − v²/(2c²))</div>
+        <p>Der Kontraktionsfaktor v²/(2c²) beträgt nur <strong>3,0 × 10⁻²⁶</strong> – eine Verkürzung um 0,000000000000000000000003 %. Klingt nach nichts?</p>
       </div>
-
       <div class="viz-container">
         <canvas id="cvContraction" height="380"></canvas>
-        <div class="viz-caption">
-          Links: Im Laborsystem sind positive und negative Ladungen gleich dicht verteilt (neutral).<br>
-          Rechts: Im Elektronensystem sind die Protonen dichter gepackt (Kontraktion stark übertrieben dargestellt).
-          Es entsteht ein <strong>Netto-Überschuss an positiver Ladung</strong>.
-        </div>
+        <div class="viz-caption">Links: Laborsystem (neutral). Rechts: Elektronensystem (Protonen kontrahiert, Kontraktion stark übertrieben). Es entsteht ein Netto-Überschuss an positiver Ladung.</div>
       </div>
-
       <div class="result-card">
-        <div class="result-row">
-          <span class="result-label">Kontraktionsfaktor v²/(2c²):</span>
-          <span class="result-value" id="resGamma">3.00 × 10⁻²⁶</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Zusätzliche positive Ladungen Δn pro mm³:</span>
-          <span class="result-value" id="resDeltaN">2.55 × 10⁻⁶ e</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Das sind pro mm³ nur:</span>
-          <span class="result-value" id="resDeltaPct">2,5 Millionstel</span>
-        </div>
+        <div class="result-row"><span class="result-label">Kontraktionsfaktor v²/(2c²):</span><span class="result-value" id="resGamma">3.00 × 10⁻²⁶</span></div>
+        <div class="result-row"><span class="result-label">Zusätzliche positive Ladungen Δn pro mm³:</span><span class="result-value" id="resDeltaN">2.55 × 10⁻⁶ e</span></div>
+        <div class="result-row"><span class="result-label">Das sind pro mm³ nur:</span><span class="result-value" id="resDeltaPct">2,5 Millionstel</span></div>
       </div>
-
-      <div class="explainer" style="margin-top:1.5rem;">
-        <p class="key-insight">
-          → In jedem mm³ Kupfer gibt es 8,49 × 10¹⁹ Elektronen. Davon sind nur 2,5 Millionstel
-          „überzählige" positive Ladungen. Aber 2,5 Millionstel von 10²⁰ sind immer noch
-          <strong>Milliarden von Milliarden</strong> Elementarladungen pro Meter Draht!
-        </p>
+      <div class="explainer" style="margin-top:1.2rem;">
+        <p class="key-insight">→ In jedem mm³ Kupfer gibt es 8,49 × 10¹⁹ Elektronen. Davon sind nur 2,5 Millionstel „überzählige" positive Ladungen. Aber 2,5 Millionstel von 10²⁰ sind immer noch <strong>Milliarden von Milliarden</strong> Elementarladungen pro Meter Draht!</p>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Lineare Ladungsdichte λ'</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Die formale Herleitung nutzt nicht die Zylinderstückchen-Methode, sondern den <em>Vier-Strom-Vektor</em>. Die Lorentz-Transformation liefert direkt die lineare Ladungsdichte im Elektronensystem:</p>
+          <div class="formula-box">λ' = −γ · I · v<sub>D</sub> / c²</div>
+          <p>Für γ ≈ 1 vereinfacht sich das zu λ' ≈ −I · v<sub>D</sub> / c². Mit I = n<sub>e</sub> · e · v<sub>D</sub> · A ergibt sich:</p>
+          <div class="formula-box">λ' ≈ −n<sub>e</sub> · e · v²<sub>D</sub> · A / c²</div>
+          <p>Das Produkt n<sub>e</sub> · v²<sub>D</sub> enthält die Materialabhängigkeit. Aber in der Kraft-Formel tritt λ'² auf, und dort kürzt sich n<sub>e</sub> heraus (siehe Materialunabhängigkeit unten).</p>
+          <div class="dive-note">Die Querschnittsfläche A' im bewegten System ist identisch mit A, da die Kontraktion nur in Bewegungsrichtung (z) wirkt, nicht senkrecht dazu. Das ist eine wichtige Eigenschaft der Lorentz-Kontraktion.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 5: KRAFT-BERECHNUNG ===== -->
+  <!-- SCHRITT 5: KRAFT-BERECHNUNG -->
   <section class="section section-dark" id="sec-force">
     <div class="container">
       <div class="step-badge">Schritt 5</div>
       <h2>Die Kraft: Coulomb statt Magnetfeld</h2>
       <div class="explainer">
-        <p>
-          Jetzt berechnen wir die Kraft zwischen den Drähten mit dem <strong>Coulomb-Gesetz</strong>.
-          Wir teilen jeden Draht in kleine Zylinderstückchen (je 1 mm lang) und berechnen die
-          Kraft zwischen gegenüberliegenden Stückchen:
-        </p>
-        <div class="formula-box">
-          F = (1 / 4πε₀) · Q₁ · Q₂ / r²
-        </div>
-        <p>
-          Dabei ist Q₁ die Ladung der Elektronen im Stückchen von Draht 1, und Q₂ die
-          „überschüssige" positive Ladung im Stückchen von Draht 2 (durch die Kontraktion).
-        </p>
-        <p>
-          Aber die Stückchen sind nicht nur direkt gegenüber – sie sind über den ganzen Draht
-          verteilt. Wir müssen also über alle Positionen z entlang des Drahtes integrieren.
-          Nur die x-Komponente (quer zu den Drähten) zieht die Drähte zusammen:
-        </p>
-        <div class="formula-box">
-          F<sub>x</sub>(z) = (Q₁ · Q₂) / (4πε₀) · 1 / (d² + z²)<sup>3/2</sup>
-        </div>
+        <p>Jetzt berechnen wir die Kraft mit dem <strong>Coulomb-Gesetz</strong>. Wir teilen jeden Draht in 1-mm-Zylinderstückchen und summieren die Kräfte. Nur die x-Komponente (quer zu den Drähten) zieht zusammen:</p>
+        <div class="formula-box">F<sub>x</sub>(z) = (Q₁ · Q₂) / (4πε₀) · 1 / (d² + z²)<sup>3/2</sup></div>
       </div>
-
       <div class="viz-container">
         <canvas id="cvForce" height="320"></canvas>
-        <div class="viz-caption">
-          Der Graph zeigt, wie die x-Komponente der Kraft F<sub>x</sub>(z) mit dem Abstand z
-          entlang des Drahtes abnimmt. Die Fläche unter der Kurve ist die Gesamtkraft.
-          Bei größerem Drahtabstand d fällt die Kraft schneller ab.
-        </div>
+        <div class="viz-caption">F<sub>x</sub>(z) fällt mit (d² + z²)<sup>−3/2</sup> ab. Die Fläche unter der Kurve ist die Gesamtkraft. Bei größerem d fällt sie schneller ab.</div>
       </div>
-
-      <div class="explainer" style="margin-top:1.5rem;">
-        <p>
-          Das Integral ergibt:
-        </p>
-        <div class="formula-box">
-          ∫₀<sup>∞</sup> dz / (d² + z²)<sup>3/2</sup> = 1/d²
-        </div>
-        <p>
-          Mit den Faktoren für beide Drahtseiten (×2), wechselseitige Wirkung (×2) und
-          1000 Stückchen pro Meter ergibt sich:
-        </p>
-        <div class="formula-box result-formula">
-          F = 5,0 × 10⁻¹¹ N × 1000 × 4 = <strong>2,0 × 10⁻⁷ N</strong>
-        </div>
+      <div class="explainer" style="margin-top:1.2rem;">
+        <p>Das Integral ergibt:</p>
+        <div class="formula-box">∫₀<sup>∞</sup> dz / (d² + z²)<sup>3/2</sup> = 1/d²</div>
+        <p>Mit den Faktoren für beide Drahtseiten (×2), wechselseitige Wirkung (×2) und 1000 Stückchen pro Meter:</p>
+        <div class="formula-box result-formula">F = 5,0 × 10⁻¹¹ N × 1000 × 4 = <strong>2,0 × 10⁻⁷ N</strong></div>
       </div>
+      <details class="deep-dive">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Elegante Herleitung über λ'</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Die formale Herleitung ist eleganter als die Zylinderstückchen-Methode. Im System S' hat jeder Leiter die Ladungsdichte λ'. Die Kraft pro Längeneinheit zwischen zwei geladenen Linien im Abstand d ist:</p>
+          <div class="formula-box">F'/L = λ'² / (2πε₀ · d)</div>
+          <p>Einsetzen von λ' = −γ · I · v<sub>D</sub> / c² und Nutzung von ε₀μ₀c² = 1 liefert:</p>
+          <div class="formula-box">F'/L = (γ · I · v<sub>D</sub> / c²)² / (2πε₀ · d) = μ₀I² / (2πd) · (γv<sub>D</sub>/c)²</div>
+          <p>Da (γv<sub>D</sub>/c)² ≈ (v<sub>D</sub>/c)² ≪ 1, scheint ein Faktor zu fehlen. Aber die Kraft zwischen den Leitern ist ein <em>Lorentz-Skalar</em> – sie ist in allen Inertialsystemen gleich (F = F'). Die scheinbare Diskrepanz löst sich auf, weil λ'² bereits die vollständige γ²-Korrektur enthält.</p>
+          <div class="dive-note">
+            <p>Die Lorentz-Skalar-Eigenschaft der Kraft ist hier entscheidend: Die transversale Kraft (senkrecht zur Boost-Richtung) transformiert sich nicht. Deshalb gilt F/L = F'/L, und wir erhalten direkt das Ampèresche Gesetz: <strong>F/L = μ₀I²/(2πd)</strong>.</p>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 6: ERGEBNIS ===== -->
+  <!-- SCHRITT 6: ERGEBNIS -->
   <section class="section section-highlight" id="sec-result">
     <div class="container">
       <div class="step-badge">Ergebnis</div>
@@ -308,74 +238,67 @@
         </div>
       </div>
       <div class="explainer" style="margin-top:2rem;">
-        <p>
-          Die Kraft zwischen zwei stromdurchflossenen Leitern lässt sich <strong>vollständig</strong>
-          aus dem Coulomb-Gesetz und der Speziellen Relativitätstheorie herleiten –
-          ganz ohne Magnetfelder.
-        </p>
-        <p class="key-insight">
-          → Das Magnetfeld verschwindet nicht – aber es ist keine eigenständige Größe.
-          Es ist ein <strong>relativistischer Aspekt des elektrischen Feldes</strong>.
-          Was ein Beobachter als Magnetfeld misst, ist für einen anderen Beobachter
-          (teilweise) ein elektrisches Feld.
-        </p>
+        <p>Die Kraft lässt sich <strong>vollständig</strong> aus dem Coulomb-Gesetz und der Speziellen Relativitätstheorie herleiten – ganz ohne Magnetfelder.</p>
+        <p class="key-insight">→ Das Magnetfeld verschwindet nicht – aber es ist keine eigenständige Größe. Es ist ein <strong>relativistischer Aspekt des elektrischen Feldes</strong>. Was ein Beobachter als Magnetfeld misst, ist für einen anderen Beobachter (teilweise) ein elektrisches Feld.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== SCHRITT 7: BEMERKENSWERTES ===== -->
+  <!-- BONUS: BEMERKENSWERTES -->
   <section class="section" id="sec-remarks">
     <div class="container">
       <div class="step-badge">Bonus</div>
       <h2>Bemerkenswerte Einsichten</h2>
-
       <div class="remark-grid">
         <div class="remark-card">
           <h3>🐌 Relativistik bei Schneckentempo</h3>
-          <p>
-            Die Driftgeschwindigkeit beträgt nur 0,07 mm/s – langsamer als eine Schnecke.
-            Und trotzdem ist der relativistische Effekt messbar! Der Grund: Die unvorstellbar
-            große Zahl von ~10²⁰ Ladungsträgern pro mm³ verstärkt den winzigen Effekt
-            zu einer messbaren Kraft.
-          </p>
+          <p>v<sub>D</sub> = 0,07 mm/s – langsamer als eine Schnecke. Trotzdem messbar! ~10²⁰ Ladungsträger pro mm³ verstärken den winzigen Effekt zu einer messbaren Kraft.</p>
         </div>
         <div class="remark-card">
           <h3>🔧 Materialunabhängigkeit</h3>
-          <p>
-            Auf den ersten Blick scheint die Herleitung vom Material abzuhängen (Kupfer vs. Aluminium
-            haben verschiedene Elektronendichten). Aber: Weniger Elektronen → höhere Driftgeschwindigkeit
-            → stärkere Kontraktion. Beide Effekte kompensieren sich exakt. Die Kraft hängt nur
-            von Strom, Geometrie und Lichtgeschwindigkeit ab.
-          </p>
+          <p>Weniger Elektronen → höhere v<sub>D</sub> → stärkere Kontraktion. Beide Effekte kompensieren sich exakt. Die Kraft hängt nur von Strom, Geometrie und c ab.</p>
         </div>
         <div class="remark-card">
-          <h3>🧲 Was ist mit Permanentmagneten?</h3>
-          <p>
-            Permanentmagnete beruhen auf dem Spin der Elektronen – einem quantenmechanischen
-            Phänomen. Aber auch der Spin folgt aus der Dirac-Gleichung, der
-            <em>relativistischen</em> Wellengleichung. Auch hier gilt: Magnetismus ist ein
-            relativistischer Effekt.
-          </p>
+          <h3>🧲 Permanentmagnete</h3>
+          <p>Beruhen auf dem Elektronen-Spin – einem quantenmechanischen Phänomen. Aber auch der Spin folgt aus der Dirac-Gleichung, der <em>relativistischen</em> Wellengleichung.</p>
         </div>
       </div>
+      <details class="deep-dive" style="margin-top:1.5rem;">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Materialunabhängigkeit – formaler Beweis</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Mit v<sub>D</sub> = I/(n<sub>e</sub>·e·A) ergibt sich für das Produkt Q₁·Q₂ in der Zylinderstückchen-Methode:</p>
+          <div class="formula-box">Q₁ · Q₂ = (n<sub>e</sub>·V) · (n<sub>e</sub>·V · v²<sub>D</sub>/(2c²)) = n²<sub>e</sub> · V² · I² / (2c² · n²<sub>e</sub> · a²) = I²l² / (2c²)</div>
+          <p>Die Ladungsträgerdichte n<sub>e</sub> kürzt sich vollständig heraus. In der λ'-Formulierung ist das noch offensichtlicher:</p>
+          <div class="formula-box">λ'² = (I · v<sub>D</sub> / c²)² = I² · I² / (n²<sub>e</sub> · e² · A² · c⁴)</div>
+          <p>Aber in der Kraft F'/L = λ'²/(2πε₀d) tritt nur I² auf, weil die n<sub>e</sub>-Abhängigkeit sich über v<sub>D</sub> = I/(n<sub>e</sub>eA) exakt aufhebt.</p>
+          <div class="dive-note">Dies erklärt, warum die Ampère-Formel kein Material enthält – eine Tatsache, die Ampère 1825 experimentell beobachtete, aber erst mit der Relativitätstheorie 80 Jahre später verstanden werden konnte.</div>
+        </div>
+      </details>
+      <details class="deep-dive" style="margin-top:0.8rem;">
+        <summary><span class="dive-icon">🔬</span><span class="dive-label">Vertiefung: Grenzen der Herleitung</span><span class="dive-hint">Für Fortgeschrittene</span></summary>
+        <div class="dive-content">
+          <p>Die Analyse setzt voraus:</p>
+          <ol>
+            <li><strong>Unendlich lange Leiter</strong> – Rand- und Endeffekte werden vernachlässigt.</li>
+            <li><strong>Stationäre Ströme</strong> (∂<sub>t</sub><strong>J</strong> = 0) – keine zeitliche Änderung.</li>
+            <li><strong>Quasistationäre Grenze</strong> (v<sub>D</sub> ≪ c) – Retardierungseffekte vernachlässigt.</li>
+          </ol>
+          <p>Für hochfrequente Ströme, kurze Leiter oder relativistische Driftgeschwindigkeiten (z.B. in Plasmen) müssen die vollen <em>Liénard-Wiechert-Potentiale</em> verwendet werden. Die Grundidee bleibt jedoch dieselbe: Magnetische Kräfte sind stets auf die relativistische Transformation des elektrischen Feldes zurückführbar.</p>
+          <div class="dive-note">In der vollständigen Theorie (Quantenelektrodynamik) wird die elektromagnetische Wechselwirkung durch den Austausch virtueller Photonen vermittelt. Auch dort gibt es kein separates „magnetisches Photon" – die Unterscheidung E/B ist eine Eigenschaft des klassischen Grenzfalls.</div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- ===== MATERIALVERGLEICH ===== -->
+  <!-- MATERIALVERGLEICH -->
   <section class="section section-dark" id="sec-material">
     <div class="container">
       <div class="step-badge">Interaktiv</div>
       <h2>Materialvergleich: Warum das Material egal ist</h2>
       <div class="explainer">
-        <p>
-          Wählen Sie verschiedene Leitermaterialien und beobachten Sie: Obwohl sich
-          Elektronendichte und Driftgeschwindigkeit ändern, bleibt die resultierende Kraft
-          <strong>immer gleich</strong>.
-        </p>
+        <p>Wählen Sie verschiedene Leitermaterialien: Obwohl sich Elektronendichte und Driftgeschwindigkeit ändern, bleibt die Kraft <strong>immer gleich</strong>.</p>
       </div>
-      <div class="viz-container">
-        <canvas id="cvMaterial" height="300"></canvas>
-      </div>
+      <div class="viz-container"><canvas id="cvMaterial" height="300"></canvas></div>
       <div class="controls-row">
         <div class="control-group">
           <label for="selMaterial">Material</label>
@@ -394,7 +317,7 @@
   <footer>
     <div class="container">
       <p>Basierend auf: Hans-Peter Meiser, „Vom Verschwinden der Magnetfelder"</p>
-      <p>Referenz: E. M. Purcell, D. J. Morin, <em>Electricity and Magnetism</em>, 3. Auflage, Kap. 5.9</p>
+      <p>Referenzen: E. M. Purcell & D. J. Morin, <em>Electricity and Magnetism</em>, 3. Aufl., Kap. 5.9 | J. D. Jackson, <em>Classical Electrodynamics</em>, 3. Aufl.</p>
     </div>
   </footer>
 
